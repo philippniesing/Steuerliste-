@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Steuerliste</title>
+
+<style>
+body { font-family: Arial; max-width: 700px; margin: 40px auto; }
+table { border-collapse: collapse; width:100%; }
+td,th { padding:8px; border-bottom:1px solid #ddd; }
+button { padding:6px 10px; }
+</style>
+
+</head>
+
+<body>
+
+<h2>Steuerliste</h2>
+
+<input id="name" placeholder="Neues Mitglied">
+<button onclick="addMember()">Hinzufügen</button>
+
+<table id="table">
+<tr>
+<th>Priorität</th>
+<th>Name</th>
+<th>Zuletzt</th>
+<th></th>
+</tr>
+</table>
+
+<script>
+
+let members = [
+{name:"Christian V",date:"2025-10-09"},
+{name:"Jürgen B",date:"2025-12-03"},
+{name:"Hinrich J",date:"2025-12-04"},
+{name:"Johann C",date:"2025-12-08"},
+{name:"Walter G",date:"2025-12-11"},
+{name:"Charles S",date:"2025-12-15"},
+{name:"Karl R",date:"2025-12-19"},
+{name:"Klaus B",date:"2025-12-19"},
+{name:"Rolf H",date:"2025-12-22"},
+{name:"Patric U",date:"2026-03-02"},
+{name:"Philipp N",date:"2026-03-05"},
+{name:"Henning S",date:"2026-03-15"}
+]
+
+function days(d){
+if(!d) return 99999
+return (Date.now()-new Date(d))/(1000*60*60*24)
+}
+
+function render(){
+
+members.sort((a,b)=>days(b.date)-days(a.date))
+
+let t=document.getElementById("table")
+
+t.innerHTML=`<tr>
+<th>Priorität</th>
+<th>Name</th>
+<th>Zuletzt</th>
+<th></th>
+</tr>`
+
+members.forEach((m,i)=>{
+
+let tr=document.createElement("tr")
+
+tr.innerHTML=`
+<td>${i+1}</td>
+<td>${m.name}</td>
+<td>${m.date||""}</td>
+<td>
+<button onclick="steered(${i})">Heute gesteuert</button>
+</td>
+`
+
+t.appendChild(tr)
+
+})
+
+}
+
+function steered(i){
+
+members[i].date=new Date().toISOString().slice(0,10)
+
+render()
+
+}
+
+function addMember(){
+
+let n=document.getElementById("name").value
+
+members.push({name:n,date:""})
+
+document.getElementById("name").value=""
+
+render()
+
+}
+
+render()
+
+</script>
+
+</body>
+</html>
